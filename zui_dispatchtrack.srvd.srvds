@@ -1,0 +1,4 @@
+@EndUserText.label: 'Dispatch Tracking service'
+define service ZUI_DispatchTrack {
+  expose ZI_DispatchTrack as Disp;
+}

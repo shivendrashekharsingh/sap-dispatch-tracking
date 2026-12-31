@@ -1,0 +1,12 @@
+@EndUserText.label : 'Portfolio Dispatch Tracking'
+@AbapCatalog.tableCategory : #TRANSPARENT
+@AbapCatalog.deliveryClass : #A
+@AbapCatalog.dataMaintenance : #RESTRICTED
+define table zdisp_hdr {
+  key client : abap.clnt not null;
+  key id : abap.raw(16) not null;
+  tracking_ref : abap.char(30);
+  carrier_status : abap.char(12);
+  status : abap.char(1);
+  changed_at : abap.dec(21,7);
+}

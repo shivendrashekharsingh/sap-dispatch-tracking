@@ -1,0 +1,24 @@
+managed implementation in class ZBP_DISP unique;
+strict ( 2 );
+
+define behavior for ZI_DispatchTrack alias Disp
+persistent table zdisp_hdr
+lock master
+etag master ChangedAt
+{
+  create;
+  update;
+  delete;
+  field ( numbering : managed, readonly ) ShipmentId;
+  field ( readonly ) Status, ChangedAt;
+  determination setInitial on modify { create; }
+  validation validateData on save { create; update; }
+  action refresh result [1] $self;
+  mapping for zdisp_hdr {
+    ShipmentId = id;
+    TrackingRef = tracking_ref;
+    CarrierStatus = carrier_status;
+    Status = status;
+    ChangedAt = changed_at;
+  }
+}
