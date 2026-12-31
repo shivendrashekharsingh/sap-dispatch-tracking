@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatch Tracking | SAP portfolio demo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f9;color:#17263a;font:16px/1.55 system-ui,sans-serif}
+main{max-width:720px;margin:7vh auto;padding:24px}article{background:white;border:1px solid #d5dee8;border-radius:18px;padding:clamp(22px,5vw,42px);box-shadow:0 12px 35px #24364b12}
+small{font-weight:700;color:#245da5;letter-spacing:.07em;text-transform:uppercase}h1{line-height:1.2;margin:12px 0}p{margin:10px 0 22px}
+label{display:block;font-weight:600;margin:16px 0}input,select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #9daec0;border-radius:8px;font:inherit;background:white;color:inherit}
+button{border:0;border-radius:8px;background:#175bb1;color:white;padding:12px 20px;font:inherit;font-weight:650;cursor:pointer}
+output{display:block;margin-top:20px;background:#e9f2ff;border-radius:8px;padding:14px;min-height:52px}
+footer{font-size:14px;color:#485b70;margin-top:20px}
+</style></head><body><main><article><small>Portfolio · browser simulation</small>
+<h1>Dispatch Tracking</h1><p>Map a carrier status to a dispatch status.</p>
+<form id="demo"><label>Carrier status<select name="status"><option>PICKED_UP</option><option selected>IN_TRANSIT</option><option>DELIVERED</option><option>UNKNOWN</option></select></label><button type="submit">Run scenario</button></form>
+<output id="result" aria-live="polite">Enter values and run the scenario.</output>
+</article><footer>Runs locally in your browser. This demonstration does not connect to SAP or deploy an SAP service. See the repository README for the ABAP templates and proposed integration.</footer>
+</main><script>
+function evaluate(f){return ({PICKED_UP:"Picked up",IN_TRANSIT:"In transit",DELIVERED:"Delivered"})[f.get("status")]||"Manual review";}
+document.getElementById("demo").addEventListener("submit",function(e){e.preventDefault();document.getElementById("result").textContent=evaluate(new FormData(this));});
+</script></body></html>
